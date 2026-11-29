@@ -13,21 +13,22 @@ export const site = {
 
 export const about = {
   summary: [
-    "I am Salman Rahman Sohoz, an IT and Network Engineering professional with a Bachelor’s degree in Computer Science & Engineering from Faridpur Engineering College. I am currently pursuing a Master of Science (Professional) in Information Technology at the Institute of Information Technology (IIT), Jahangirnagar University.",
-    "I currently work as a Sr. Officer – IT at Sandhani Life Insurance Company Limited, Head Office, supporting corporate IT infrastructure, network and system administration, hardware and software troubleshooting, and end-user services. Previously, I worked for approximately 2.8 years as a Deputy Network Engineer at Broad Band Telecom Services Limited (BBTSL), an Ispahani Enterprise, where I gained hands-on experience in enterprise networking, connectivity management, infrastructure monitoring, and technical support.",
-    "My technical strengths include MikroTik and Cisco networking, routing and switching, LAN/WAN, VLANs, VPN technologies, wireless and fiber-optic infrastructure, network security fundamentals, and troubleshooting. I hold CCNA and MikroTik MTCNA, MTCRE, and MTCSE certifications, alongside additional learning in Introduction to ITIL® V4 and Basic System Administration and IT Infrastructure Services.",
-    "As part of my academic work, I designed and implemented a Smart Network Monitoring and Automated Alerting System using Zabbix in a Linux environment, integrating dashboard-based monitoring with email and Zabbix alert notifications. I enjoy solving technical challenges, improving infrastructure reliability, exploring emerging technologies, and continuously developing my professional skills."
+    "Hi, I’m Salman—an IT & Network Professional with 3+ years of hands-on experience in network operations, system troubleshooting, IT support, and infrastructure management.",
+    "Experienced in Cisco, MikroTik, TCP/IP, VLAN, Routing & Switching, LAN/WAN, and Network Troubleshooting, with a strong interest in Enterprise Networking and System Administration.",
+    "Currently focusing on advancing my expertise in network security, Linux (basic), network monitoring, automation, and enterprise infrastructure. I have worked on projects involving MikroTik-based office network infrastructure setup, LAN issue mitigation, network auto-redundancy and failover system integration, network monitoring and automated alerting, and Linux environment setup—strengthening my practical knowledge of proactive network management.",
+    "I hold MTCNA, MTCRE, and MTCSE certifications and am pursuing a Professional Master’s in Information Technology."
   ],
   interests: [
-    "Enterprise Networking",
     "Network & System Administration",
-    "IT Infrastructure Management",
-    "Cisco & MikroTik Technologies",
+    "Cisco",
+    "MikroTik",
+    "Routing & Switching",
+    "Basic Linux",
+    "IT Security Fundamentals",
     "Network Security",
-    "Infrastructure Monitoring & Automation",
-    "Linux & System Administration",
-    "IT Service Management",
-    "Emerging IT Technologies"
+    "Firewall & Access Control",
+    "Troubleshooting",
+    "IT Infrastructure"
   ],
 };
 
