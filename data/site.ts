@@ -8,7 +8,7 @@ export const site = {
   intro: "IT professional with experience in enterprise networking, IT infrastructure, system administration, network troubleshooting, and technical support.",
   photo: "/images/Salman_formal_pic.jpeg",
   cv: "/cv/Salman-Rahman-Sohoz-CV.pdf", // add this file to /public/cv
-  contact: { email: "", phone: "", linkedin: "", github: "", location: "Bangladesh" },
+  contact: { email: "shz.salman11@gmail.com", phone: "+88 01758293509", linkedin: "https://www.linkedin.com/in/salman-rahman-0921ba383/", github: "https://github.com/01Salman", location: "Bangladesh" },
 };
 
 export const about = {
