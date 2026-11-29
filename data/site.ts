@@ -93,7 +93,13 @@ export const experience = [
     points: [
       "Monitor and ensure network uptime, performance, and availability.",
       "Troubleshoot and resolve hardware, software, and connectivity issues.",
-      "Configure and maintain network devices, including routers, switches, firewalls, and wireless equipment."
+      "Configure and maintain network devices, including routers, switches, firewalls, and wireless equipment.",
+      "Assist with MikroTik router configuration, IP addressing, VLAN implementation, and routine LAN/WAN maintenance.",
+      "Investigate and mitigate LAN connectivity issues, including switch-port, cabling, and wireless access point problems.",
+      "Support fiber-optic connectivity and uplink maintenance, coordinating restoration and testing when links are disrupted.",
+      "Assist in implementing network redundancy and failover arrangements to improve service continuity and reduce downtime.",
+      "Monitor network devices and link performance, identify service degradation, and escalate incidents with relevant diagnostic details.",
+      "Provide technical support to clients and end-users, and coordinate with internal teams to resolve network service issues."
     ],
   },
   {
