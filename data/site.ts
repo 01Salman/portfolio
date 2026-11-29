@@ -39,14 +39,80 @@ export const education = [
 
 export const experience = [
   {
-    org: "Broad Band Telecom Services Limited (BBTSL)", sub: "An Ispahani Enterprise", role: "Deputy Network Engineer",
-    period: "Approximately 2.8 years (previous employment)", place: "Bangladesh", current: false,
-    points: ["Enterprise network infrastructure management", "Network monitoring and troubleshooting", "MikroTik router configuration and management", "Cisco switch configuration and management", "VLAN, routing, and switching", "Fiber optic connectivity and uplink management", "Wireless network infrastructure", "Network redundancy and failover implementation", "LAN/WAN connectivity troubleshooting", "Network performance optimization", "Customer and corporate IT support", "Vendor coordination and technical documentation"],
+    org: "Sandhani Life Insurance Company Limited",
+    sub: "Sandhani Group · Information Technology · Head Office",
+    role: "Sr. Officer – IT",
+    period: "September 2026 – Present",
+    place: "Banglamotor, Dhaka, Bangladesh · On-site",
+    employmentType: "Full-time",
+    current: true,
+    description: "I’m proud to be part of Sandhani Life Insurance Company Limited as Sr. Officer – IT at the Head Office. My responsibilities include managing IT infrastructure, network and system administration, troubleshooting, and IT operations to ensure reliable and secure services. Sandhani Group has operations across insurance, financial services, education, and healthcare, including City University and Samarita Medical College & Hospital.",
+    points: [
+      "Enterprise Network Architecture & Deployment: Design, configure, and maintain scalable LAN/WAN infrastructures using Cisco and MikroTik routers and switches to ensure seamless organizational connectivity.",
+      "High-Availability & Failover Integration: Implement automated network redundancy, load balancing, and failover protocols to eliminate single points of failure and maximize uptime.",
+      "Network Security & Firewall Management: Configure and enforce firewall policies, Access Control Lists (ACLs), and VPN tunnels to safeguard internal network assets against unauthorized access and cyber threats.",
+      "VLAN Segmentation & Traffic Optimization: Architect and manage VLANs, IP addressing schemes (TCP/IP), and Quality of Service (QoS) rules to isolate sensitive traffic and prevent bandwidth bottlenecks.",
+      "Proactive Monitoring & Automated Alerting: Deploy and manage network monitoring tools to track real-time bandwidth utilization, device health, and latency, with automated alerts for rapid incident detection.",
+      "Root-Cause Troubleshooting & Incident Resolution: Perform packet analysis and diagnostic troubleshooting to isolate and resolve routing, switching, and connectivity outages.",
+      "Linux & Server Environment Administration: Provision, maintain, and troubleshoot Linux-based servers and core network services, including DNS and DHCP, to support daily enterprise operations.",
+      "Infrastructure Patching & Firmware Management: Execute scheduled firmware upgrades, security patching, and configuration backups across network hardware to maintain system stability.",
+      "End-User & Escalated IT Support: Provide escalated technical support, resolving critical hardware, system, and network issues for end-users and remote branches.",
+      "Technical Documentation & Topology Mapping: Maintain network diagrams, IP allocation logs, Standard Operating Procedures (SOPs), and disaster recovery documentation."
+    ],
   },
   {
-    org: "Sandhani Life Insurance Company Limited", sub: "Information Technology, Head Office", role: "Sr. Officer – IT",
-    period: "Current employment", place: "Head Office (HO)", current: true,
-    points: ["IT infrastructure and network support", "Network and system administration", "Hardware and software troubleshooting", "Corporate IT support and end-user assistance", "Router, switch, and network device management", "Server and infrastructure support", "IT operations and service management", "Technical vendor coordination", "IT documentation and infrastructure maintenance"],
+    org: "Broad Band Telecom Services Ltd. (BBTSL)",
+    sub: "An Ispahani Enterprise",
+    role: "Deputy Engineer",
+    period: "January 2025 – September 2026",
+    place: "Motijheel Thana, Dhaka, Bangladesh · On-site",
+    employmentType: "Full-time",
+    current: false,
+    description: "As Deputy Engineer, I contributed to streamlining processes, solving technical problems, and implementing solutions to improve performance. I collaborated with teams and clients to support smooth project delivery, accountability, and alignment between technical support and business goals.",
+    points: [
+      "Oversee day-to-day network operations to ensure service quality and uptime.",
+      "Diagnose, troubleshoot, and resolve hardware, software, and network issues.",
+      "Configure, manage, and optimize routers, switches, firewalls, and wireless equipment.",
+      "Assist in planning and deploying IT and network infrastructure upgrades.",
+      "Implement and monitor network security measures to safeguard data and systems.",
+      "Coordinate with vendors, third-party providers, and internal teams for smooth operations.",
+      "Maintain detailed documentation of configurations, incidents, and resolutions.",
+      "Generate regular reports on system performance, downtime, and problem resolution.",
+      "Support project implementation by aligning technical requirements with business goals."
+    ],
+  },
+  {
+    org: "Broad Band Telecom Services Ltd. (BBTSL)",
+    sub: "An Ispahani Enterprise",
+    role: "Assistant Engineer",
+    period: "January 2024 – January 2025",
+    place: "Moghbazar, Dhaka, Bangladesh · On-site",
+    employmentType: "Full-time",
+    current: false,
+    description: "Broad Band Telecom Services Limited (BBTSL), an Ispahani Enterprise, is an ICT solution provider in Bangladesh, delivering broadband internet and related ICT services.",
+    points: [
+      "Monitor and ensure network uptime, performance, and availability.",
+      "Troubleshoot and resolve hardware, software, and connectivity issues.",
+      "Configure and maintain network devices, including routers, switches, firewalls, and wireless equipment."
+    ],
+  },
+  {
+    org: "Digicon Technologies Ltd.",
+    sub: "BPO and Data Entry Services",
+    role: "Information Technology Executive",
+    period: "July 2023 – December 2023",
+    place: "Mirpur-12, Dhaka · On-site",
+    employmentType: "Internship · 6 months",
+    current: false,
+    description: "Completed an internship in IT support, gaining practical experience in troubleshooting and system integration while strengthening technical and problem-solving skills.",
+    points: [
+      "Provided hardware and software troubleshooting support to end-users.",
+      "Installed, configured, and updated operating systems and applications.",
+      "Monitored and maintained system performance and network connectivity.",
+      "Assisted in Active Directory management and user account support.",
+      "Supported desktop, printer, and peripheral device maintenance.",
+      "Documented technical issues and resolutions for future reference."
+    ],
   },
 ];
 
