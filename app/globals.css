@@ -1,0 +1,8 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --bg: 244 247 251; --surface: 255 255 255; --fg: 15 23 42; --muted: 71 85 105; --line: 203 213 225; --blue: 29 78 216; --cyan: 8 145 178; }
+.dark { --bg: 10 17 32; --surface: 18 28 48; --fg: 238 242 247; --muted: 148 163 184; --line: 38 52 78; --blue: 59 130 246; --cyan: 34 211 238; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: rgb(var(--bg)); color: rgb(var(--fg)); }
+.glass { background: rgb(var(--surface) / .6); backdrop-filter: blur(12px); border: 1px solid rgb(var(--line)); }
+:focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }

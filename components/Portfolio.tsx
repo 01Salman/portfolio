@@ -1,0 +1,270 @@
+"use client";
+import { useEffect, useState } from "react";
+import { motion, animate, useReducedMotion } from "framer-motion";
+import { Sun, Moon, Menu, X, ArrowUp, Download, Compass, Mail, Phone, MapPin, Linkedin, Github, ShieldCheck, ExternalLink, GraduationCap, Briefcase, Network } from "lucide-react";
+import { site, about, education, experience, certifications, skills, projects, achievements, timeline } from "@/data/site";
+
+const nav = ["about", "education", "experience", "certifications", "skills", "projects", "achievements", "journey", "contact"];
+const label = (s: string) => (s === "journey" ? "Timeline" : s[0].toUpperCase() + s.slice(1));
+const ph = (v: string, t = "Not provided yet") => v || t;
+
+function Counter({ to, decimals = 0, prefix = "" }: { to: number; decimals?: number; prefix?: string }) {
+  const [v, setV] = useState(0);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) { setV(to); return; }
+    const c = animate(0, to, { duration: 1.6, ease: "easeOut", onUpdate: (x) => setV(x) });
+    return () => c.stop();
+  }, [to, reduce]);
+  return <>{prefix}{v.toFixed(decimals)}</>;
+}
+
+function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="mx-auto max-w-6xl px-5 py-20">
+      <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      {intro && <p className="mt-3 max-w-2xl text-muted">{intro}</p>}
+      <div className="mt-10">{children}</div>
+    </section>
+  );
+}
+
+function Chips({ items, active, onPick }: { items: string[]; active: string; onPick: (s: string) => void }) {
+  return (
+    <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter">
+      {items.map((i) => (
+        <button key={i} onClick={() => onPick(i)} aria-pressed={active === i}
+          className={`rounded-full border px-4 py-1.5 text-sm transition ${active === i ? "border-cyan bg-cyan/15 text-cyan" : "border-line text-muted hover:text-fg"}`}>{i}</button>
+      ))}
+    </div>
+  );
+}
+
+function ContactForm() {
+  const [st, setSt] = useState<"idle" | "sending" | "ok" | "err">("idle");
+  const [msg, setMsg] = useState("");
+  const [errs, setErrs] = useState<Record<string, string>>({});
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = e.currentTarget;
+    const d = Object.fromEntries(new FormData(f)) as Record<string, string>;
+    const x: Record<string, string> = {};
+    if (!d.name.trim()) x.name = "Enter your name.";
+    if (!/^\S+@\S+\.\S+$/.test(d.email)) x.email = "Enter a valid email address.";
+    if (!d.subject.trim()) x.subject = "Enter a subject.";
+    if (d.message.trim().length < 10) x.message = "Write at least 10 characters.";
+    setErrs(x);
+    if (Object.keys(x).length) return;
+    setSt("sending");
+    try {
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error);
+      setSt("ok"); setMsg("Message sent. I will reply by email."); f.reset();
+    } catch (er) { setSt("err"); setMsg(er instanceof Error ? er.message : "Could not send message."); }
+  }
+  const field = "w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-fg placeholder:text-muted/60";
+  return (
+    <form onSubmit={submit} noValidate className="space-y-4">
+      <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      {(["name", "email", "subject"] as const).map((n) => (
+        <div key={n}>
+          <label htmlFor={n} className="mb-1 block text-sm text-muted">{label(n)}</label>
+          <input id={n} name={n} type={n === "email" ? "email" : "text"} className={field} aria-invalid={!!errs[n]} aria-describedby={errs[n] ? `${n}-e` : undefined} />
+          {errs[n] && <p id={`${n}-e`} className="mt-1 text-sm text-red-400">{errs[n]}</p>}
+        </div>
+      ))}
+      <div>
+        <label htmlFor="message" className="mb-1 block text-sm text-muted">Message</label>
+        <textarea id="message" name="message" rows={5} className={field} aria-invalid={!!errs.message} aria-describedby={errs.message ? "message-e" : undefined} />
+        {errs.message && <p id="message-e" className="mt-1 text-sm text-red-400">{errs.message}</p>}
+      </div>
+      <button disabled={st === "sending"} className="rounded-lg bg-blue px-6 py-2.5 font-medium text-white transition hover:opacity-90 disabled:opacity-60">
+        {st === "sending" ? "Sending…" : "Send message"}
+      </button>
+      <p role="status" aria-live="polite" className={`text-sm ${st === "err" ? "text-red-400" : "text-cyan"}`}>{msg}</p>
+    </form>
+  );
+}
+
+export default function Portfolio() {
+  const [dark, setDark] = useState(true);
+  const [open, setOpen] = useState(false);
+  const [top, setTop] = useState(false);
+  const [skillCat, setSkillCat] = useState("All");
+  const [certCat, setCertCat] = useState("All");
+  const [projCat, setProjCat] = useState("All");
+
+  useEffect(() => {
+    try { const t = localStorage.getItem("theme"); if (t) setDark(t === "dark"); } catch {}
+    const onScroll = () => setTop(window.scrollY > 600);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+  }, [dark]);
+
+  const c = site.contact;
+  const btn = "inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition";
+  const link = (href: string, text: string, icon: React.ReactNode) =>
+    href ? <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-cyan">{icon}{text}</a>
+         : <span className="inline-flex items-center gap-2 text-muted/70">{icon}{text}: add link in data/site.ts</span>;
+
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-blue focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
+      <header className="glass sticky top-0 z-40">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3" aria-label="Main">
+          <a href="#top" className="font-display font-semibold">SRS</a>
+          <ul className="hidden gap-5 text-sm lg:flex">{nav.map((n) => <li key={n}><a href={`#${n}`} className="text-muted hover:text-cyan">{label(n)}</a></li>)}</ul>
+          <div className="flex items-center gap-2">
+            <button onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="rounded-lg border border-line p-2">{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
+            <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="rounded-lg border border-line p-2 lg:hidden">{open ? <X size={16} /> : <Menu size={16} />}</button>
+          </div>
+        </nav>
+        {open && <ul className="border-t border-line px-5 pb-3 lg:hidden">{nav.map((n) => <li key={n}><a href={`#${n}`} onClick={() => setOpen(false)} className="block py-2 text-muted">{label(n)}</a></li>)}</ul>}
+      </header>
+
+      <main id="main">
+        <section id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-20 md:grid-cols-[1.4fr_1fr]">
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <p className="text-cyan">{site.title}</p>
+            <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">{site.name}</h1>
+            <p className="mt-5 text-xl text-fg/90">{site.heroLine}</p>
+            <p className="mt-4 max-w-xl text-muted">{site.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={site.cv} download className={`${btn} bg-blue text-white hover:opacity-90`}><Download size={16} />Download CV</a>
+              <a href="#journey" className={`${btn} border border-line hover:border-cyan`}><Compass size={16} />Explore my journey</a>
+              <a href="#contact" className={`${btn} border border-line hover:border-cyan`}><Mail size={16} />Contact me</a>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-5 text-sm">{link(c.linkedin, "LinkedIn", <Linkedin size={16} />)}{link(c.github, "GitHub", <Github size={16} />)}</div>
+            <dl className="mt-10 flex flex-wrap gap-10">
+              <div><dt className="text-sm text-muted">Years as network engineer, BBTSL</dt><dd className="font-display text-3xl font-semibold">~<Counter to={2.8} decimals={1} /></dd></div>
+              <div><dt className="text-sm text-muted">Certifications and courses listed</dt><dd className="font-display text-3xl font-semibold"><Counter to={certifications.length} /></dd></div>
+              <div><dt className="text-sm text-muted">Featured projects</dt><dd className="font-display text-3xl font-semibold"><Counter to={projects.length} /></dd></div>
+            </dl>
+          </motion.div>
+          <div className="glass relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center overflow-hidden rounded-3xl">
+            {site.photo ? <img src={site.photo} alt={`Portrait of ${site.name}`} className="h-full w-full object-cover" /> : (
+              <svg viewBox="0 0 200 200" className="h-full w-full text-cyan" role="img" aria-label="Profile photo placeholder: network topology">
+                <g stroke="currentColor" strokeWidth="1.2" opacity=".5" fill="none"><path d="M100 40 L40 110 M100 40 L160 110 M40 110 L100 160 M160 110 L100 160 M40 110 L160 110" /></g>
+                {[[100, 40], [40, 110], [160, 110], [100, 160]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="9" fill="rgb(var(--blue))" stroke="currentColor" />)}
+                <text x="100" y="105" textAnchor="middle" fontSize="9" fill="currentColor">Add profile photo</text>
+              </svg>)}
+          </div>
+        </section>
+
+        <Section id="about" title="About me">
+          <div className="grid gap-10 md:grid-cols-2">
+            <div className="space-y-4 text-muted">{about.summary.map((p) => <p key={p}>{p}</p>)}</div>
+            <div><h3 className="mb-3 font-medium">Professional interests</h3><ul className="flex flex-wrap gap-2">{about.interests.map((i) => <li key={i} className="glass rounded-full px-3 py-1 text-sm">{i}</li>)}</ul></div>
+          </div>
+        </Section>
+
+        <Section id="education" title="Educational journey">
+          <ol className="space-y-6 border-l border-line pl-6">
+            {education.map((e) => (
+              <li key={e.school} className="relative">
+                <GraduationCap className="absolute -left-[2.15rem] top-1 rounded-full bg-bg p-1 text-cyan" size={26} />
+                <h3 className="font-display text-xl font-semibold">{e.school}</h3>
+                <p className="text-muted">{e.program}</p>
+                <p className="mt-1 text-sm text-cyan">{e.status} · {ph(e.period, "Period not added")}</p>
+                <p className="mt-2 text-sm text-muted/80">Space reserved: certificates, transcripts, research activities, academic projects, achievements.</p>
+              </li>))}
+          </ol>
+        </Section>
+
+        <Section id="experience" title="Professional career" intro="From a telecom and network engineering environment to corporate IT infrastructure and system operations.">
+          <div className="grid gap-6 md:grid-cols-2">
+            {experience.map((x) => (
+              <motion.article key={x.org} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-6">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue/20 text-cyan" aria-hidden="true"><Briefcase size={20} /></div>
+                  <div><h3 className="font-display text-lg font-semibold">{x.role}</h3><p>{x.org}</p><p className="text-sm text-muted">{x.sub}</p></div>
+                </div>
+                <p className="mt-3 text-sm text-cyan">{x.period} · {x.place}{x.current && " · Current"}</p>
+                <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              </motion.article>))}
+          </div>
+        </Section>
+
+        <Section id="certifications" title="Certifications & professional training">
+          <Chips items={["All", "Networking", "Professional Courses"]} active={certCat} onPick={setCertCat} />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {certifications.filter((x) => certCat === "All" || x.group === certCat).map((x) => (
+              <article key={x.name} className="glass flex flex-col rounded-2xl p-5">
+                <div className="mb-4 flex aspect-[4/3] items-center justify-center rounded-lg border border-dashed border-line text-sm text-muted">
+                  {x.image ? <img src={x.image} alt={`${x.name} certificate`} className="h-full w-full object-contain" /> : <><ShieldCheck className="mr-2" size={18} />Certificate image</>}
+                </div>
+                <h3 className="font-medium">{x.name}</h3>
+                <dl className="mt-3 space-y-1 text-sm text-muted">
+                  <div>Issuer: {ph(x.issuer)}</div><div>Issued: {ph(x.date)}</div><div>Credential ID: {ph(x.id)}</div>
+                </dl>
+                {x.url ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm text-cyan">Verify credential <ExternalLink size={14} /></a>
+                  : <p className="mt-4 text-sm text-muted/70">Verification link not added yet</p>}
+              </article>))}
+          </div>
+        </Section>
+
+        <Section id="skills" title="Technical skills & expertise">
+          <Chips items={["All", ...Object.keys(skills)]} active={skillCat} onPick={setSkillCat} />
+          <div className="space-y-8">
+            {Object.entries(skills).filter(([k]) => skillCat === "All" || k === skillCat).map(([k, list]) => (
+              <div key={k}>
+                <h3 className="mb-3 flex items-center gap-2 font-medium"><Network size={16} className="text-cyan" />{k}</h3>
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{list.map((s) => <li key={s} className="glass rounded-lg px-4 py-3 text-sm transition hover:border-cyan">{s}</li>)}</ul>
+              </div>))}
+          </div>
+        </Section>
+
+        <Section id="projects" title="Projects & technical implementations">
+          <Chips items={["All", "Monitoring", "Infrastructure", "Troubleshooting"]} active={projCat} onPick={setProjCat} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            {projects.filter((p) => projCat === "All" || p.category === projCat).map((p) => (
+              <article key={p.slug} className="glass rounded-2xl p-6">
+                <p className="text-sm text-cyan">{p.context}</p>
+                <h3 className="mt-1 font-display text-lg font-semibold">{p.title}</h3>
+                <p className="mt-3 text-sm text-muted">{p.summary}</p>
+                <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
+                <ul className="mt-4 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="rounded-full bg-blue/15 px-2.5 py-0.5 text-xs">{s}</li>)}</ul>
+                <div className="mt-4 flex aspect-video items-center justify-center rounded-lg border border-dashed border-line text-sm text-muted">{p.images[0] ? <img src={p.images[0]} alt={`${p.title} screenshot`} className="h-full w-full object-cover" /> : "Screenshots and architecture diagram"}</div>
+                <p className="mt-4 text-sm"><span className="text-muted">Outcome: </span>{p.outcome}</p>
+              </article>))}
+          </div>
+        </Section>
+
+        <Section id="achievements" title="Achievements & professional development" intro="Workshop participation is listed as participation, not as certification.">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{achievements.map((a) => <li key={a.title} className="glass rounded-2xl p-5"><h3 className="font-medium">{a.title}</h3><p className="mt-2 text-sm text-muted">{a.detail}</p></li>)}</ul>
+        </Section>
+
+        <Section id="journey" title="Career & academic timeline" intro="Dates are placeholders until verified. Edit them in data/site.ts.">
+          <ol className="space-y-8 border-l border-line pl-6">
+            {timeline.map((t, i) => (
+              <motion.li key={t.title} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }} className="relative">
+                <span className="absolute -left-[1.95rem] top-1.5 h-3 w-3 rounded-full bg-cyan" aria-hidden="true" />
+                <p className="text-sm text-cyan">{t.when}</p><h3 className="font-medium">{t.title}</h3><p className="text-sm text-muted">{t.detail}</p>
+              </motion.li>))}
+          </ol>
+        </Section>
+
+        <Section id="contact" title="Contact">
+          <div className="grid gap-10 md:grid-cols-2">
+            <ul className="space-y-4 text-muted">
+              <li className="flex items-center gap-3"><Mail size={18} className="text-cyan" />{c.email ? <a href={`mailto:${c.email}`} className="hover:text-cyan">{c.email}</a> : "Email: add in data/site.ts"}</li>
+              <li className="flex items-center gap-3"><Phone size={18} className="text-cyan" />{c.phone ? <a href={`tel:${c.phone}`} className="hover:text-cyan">{c.phone}</a> : "Phone: add in data/site.ts"}</li>
+              <li className="flex items-center gap-3"><MapPin size={18} className="text-cyan" />{c.location}</li>
+              <li>{link(c.linkedin, "LinkedIn", <Linkedin size={18} />)}</li>
+              <li>{link(c.github, "GitHub", <Github size={18} />)}</li>
+            </ul>
+            <ContactForm />
+          </div>
+        </Section>
+      </main>
+
+      <footer className="border-t border-line py-8 text-center text-sm text-muted">© {new Date().getFullYear()} {site.name}</footer>
+      {top && <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top" className="fixed bottom-5 right-5 rounded-full bg-blue p-3 text-white shadow-lg"><ArrowUp size={18} /></button>}
+    </>
+  );
+}
