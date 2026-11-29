@@ -6,7 +6,7 @@ export const site = {
   tagline: "Building Reliable IT Infrastructure, Connecting Networks, and Enabling Digital Transformation.",
   heroLine: "Connecting Infrastructure. Solving Technical Challenges. Enabling Digital Transformation.",
   intro: "IT professional with experience in enterprise networking, IT infrastructure, system administration, network troubleshooting, and technical support.",
-  photo: "", // e.g. "/images/profile.jpg" (place file in /public/images)
+  photo: "/images/Salman_formal_pic.jpeg",
   cv: "/cv/Salman-Rahman-Sohoz-CV.pdf", // add this file to /public/cv
   contact: { email: "", phone: "", linkedin: "", github: "", location: "Bangladesh" },
 };
@@ -67,7 +67,6 @@ export const skills: Record<string, string[]> = {
 };
 
 export type Project = { slug: string; title: string; category: "Monitoring" | "Infrastructure" | "Troubleshooting"; context: string; summary: string; features: string[]; stack: string[]; outcome: string; images: string[] };
-// Copy any entry below to add a new project.
 export const projects: Project[] = [
   { slug: "zabbix-monitoring", title: "Smart Network Monitoring and Automated Alerting System Using Zabbix in a Linux Environment", category: "Monitoring", context: "PMIT Project, Jahangirnagar University",
     summary: "Designed and implemented a centralized network monitoring and automated alerting system using Zabbix in a Linux environment.",
