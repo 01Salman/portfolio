@@ -171,7 +171,7 @@ export default function Portfolio() {
                 <h3 className="font-display text-xl font-semibold">{e.school}</h3>
                 <p className="text-muted">{e.program}</p>
                 <p className="mt-1 text-sm text-cyan">{e.status} · {ph(e.period, "Period not added")}</p>
-                <p className="mt-2 text-sm text-muted/80">Space reserved: certificates, transcripts, research activities, academic projects, achievements.</p>
+                <p className="mt-2 text-sm text-muted/80">{e.note}</p>
               </li>))}
           </ol>
         </Section>
