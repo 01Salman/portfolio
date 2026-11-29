@@ -176,16 +176,17 @@ export default function Portfolio() {
           </ol>
         </Section>
 
-        <Section id="experience" title="Professional career" intro="From a telecom and network engineering environment to corporate IT infrastructure and system operations.">
-          <div className="grid gap-6 md:grid-cols-2">
+        <Section id="experience" title="Professional career" intro="My professional journey, from my first IT support internship to my current role in corporate IT. Listed with the most recent position first.">
+          <div className="space-y-6">
             {experience.map((x) => (
-              <motion.article key={x.org} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-6">
+              <motion.article key={`${x.org}-${x.role}`} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass rounded-2xl p-6">
                 <div className="flex items-start gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue/20 text-cyan" aria-hidden="true"><Briefcase size={20} /></div>
                   <div><h3 className="font-display text-lg font-semibold">{x.role}</h3><p>{x.org}</p><p className="text-sm text-muted">{x.sub}</p></div>
                 </div>
-                <p className="mt-3 text-sm text-cyan">{x.period} · {x.place}{x.current && " · Current"}</p>
-                <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                <p className="mt-3 text-sm text-cyan">{x.period} · {x.place}{x.employmentType ? ` · ${x.employmentType}` : ""}{x.current && " · Current"}</p>
+                {x.description && <p className="mt-4 text-sm leading-6 text-muted">{x.description}</p>}
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-muted">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
               </motion.article>))}
           </div>
         </Section>
