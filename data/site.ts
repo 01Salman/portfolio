@@ -33,8 +33,10 @@ export const about = {
 };
 
 export const education = [
-  { school: "Faridpur Engineering College", program: "Bachelor of Science (B.Sc.), Computer Science & Engineering (CSE)", status: "Undergraduate foundation", period: "TODO: years", note: "" },
-  { school: "Jahangirnagar University", program: "Master of Science (Professional) in Information Technology (PMIT), Institute of Information Technology (IIT)", status: "Ongoing", period: "TODO: years", note: "" },
+  { school: "Institute of Information Technology (IIT), Jahangirnagar University", program: "Professional Master's in Information Technology", status: "CGPA: 3.56 / 4.00", period: "December 2025 – December 2026", note: "Savar, Dhaka" },
+  { school: "Faridpur Engineering College (Affiliated with the University of Dhaka)", program: "B.Sc. Engineering in Computer Science & Engineering", status: "CGPA: 3.01 / 4.00", period: "February 2018 – November 2023", note: "Faridpur, Bangladesh" },
+  { school: "Rajbari Government College", program: "Higher Secondary Certificate (HSC) – Science · Dhaka Education Board", status: "GPA: 4.25 / 5.00", period: "January 2016 – February 2017", note: "Rajbari, Bangladesh" },
+  { school: "Liaquat Ali Smrity School & College", program: "Secondary School Certificate (SSC) – Science · Dhaka Education Board", status: "GPA: 4.89 / 5.00", period: "January 2014 – February 2015", note: "Narua, Baliakandi, Rajbari, Bangladesh" },
 ];
 
 export const experience = [
