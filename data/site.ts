@@ -13,10 +13,10 @@ export const site = {
 
 export const about = {
   summary: [
-    "Hi, I’m Salman—an IT & Network Professional with 3+ years of hands-on experience in network operations, system troubleshooting, IT support, and infrastructure management.",
-    "Experienced in Cisco, MikroTik, TCP/IP, VLAN, Routing & Switching, LAN/WAN, and Network Troubleshooting, with a strong interest in Enterprise Networking and System Administration.",
-    "Currently focusing on advancing my expertise in network security, Linux (basic), network monitoring, automation, and enterprise infrastructure. I have worked on projects involving MikroTik-based office network infrastructure setup, LAN issue mitigation, network auto-redundancy and failover system integration, network monitoring and automated alerting, and Linux environment setup—strengthening my practical knowledge of proactive network management.",
-    "I hold MTCNA, MTCRE, and MTCSE certifications and am pursuing a Professional Master’s in Information Technology."
+    "I’m Salman, a Network & Systems Professional with 3+ years of hands-on experience in enterprise network operations, IT infrastructure management, system administration, and technical troubleshooting.",
+    "My technical expertise includes Cisco and MikroTik networking, TCP/IP, VLAN implementation, routing and switching, LAN/WAN infrastructure, network optimization, and connectivity troubleshooting. I’m particularly interested in designing, managing, and maintaining reliable, secure, and high-availability enterprise IT environments.",
+    "Throughout my professional journey, I’ve gained practical experience in MikroTik-based network infrastructure deployment, LAN/WAN troubleshooting, network redundancy and failover implementation, infrastructure monitoring, and automated alerting using Zabbix in a Linux environment.",
+    "I’m continuously expanding my knowledge of network security, Linux system administration, infrastructure automation, proactive monitoring, and enterprise network management—with a focus on building resilient, efficient, and secure IT infrastructures."
   ],
   interests: [
     "Network & System Administration",
