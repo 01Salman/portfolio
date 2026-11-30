@@ -1,12 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, animate, useReducedMotion } from "framer-motion";
-import { Sun, Moon, Menu, X, ArrowUp, Download, Compass, Mail, Phone, MapPin, Linkedin, Github, ShieldCheck, ExternalLink, GraduationCap, Briefcase, Network } from "lucide-react";
+import { Sun, Moon, Menu, X, ArrowUp, Download, Compass, Mail, Phone, MapPin, Linkedin, Github, ShieldCheck, ExternalLink, GraduationCap, Briefcase, Network, UserRound, Award, FolderGit2, Trophy, Milestone, Router, Server, Shield, Activity, Sparkles } from "lucide-react";
 import { site, about, education, experience, certifications, skills, projects, achievements, timeline } from "@/data/site";
 
 const nav = ["about", "education", "experience", "certifications", "skills", "projects", "achievements", "journey", "contact"];
 const label = (s: string) => (s === "journey" ? "Timeline" : s[0].toUpperCase() + s.slice(1));
 const ph = (v: string, t = "Not provided yet") => v || t;
+const sectionIcons: Record<string, React.ReactNode> = {
+  about: <UserRound size={20} />, education: <GraduationCap size={20} />, experience: <Briefcase size={20} />,
+  certifications: <Award size={20} />, skills: <Network size={20} />, projects: <FolderGit2 size={20} />,
+  achievements: <Trophy size={20} />, journey: <Milestone size={20} />, contact: <Mail size={20} />
+};
+const bioIcons = [<Network size={17} />, <Router size={17} />, <Server size={17} />, <Shield size={17} />];
 
 function Counter({ to, decimals = 0, prefix = "" }: { to: number; decimals?: number; prefix?: string }) {
   const [v, setV] = useState(0);
@@ -22,7 +28,7 @@ function Counter({ to, decimals = 0, prefix = "" }: { to: number; decimals?: num
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: React.ReactNode }) {
   return (
     <section id={id} className="mx-auto max-w-6xl px-5 py-20">
-      <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+      <h2 className="flex items-center font-display text-3xl font-semibold tracking-tight sm:text-4xl"><span className="section-icon">{sectionIcons[id] || <Activity size={20} />}</span>{title}</h2>
       {intro && <p className="mt-3 max-w-2xl text-muted">{intro}</p>}
       <div className="mt-10">{children}</div>
     </section>
@@ -174,8 +180,8 @@ export default function Portfolio() {
 
         <Section id="about" title="A bit about me">
           <div className="grid gap-10 md:grid-cols-2">
-            <div className="space-y-4 text-muted">{about.summary.map((p) => <p key={p}>{p}</p>)}</div>
-            <div><h3 className="mb-3 font-medium">Professional interests</h3><ul className="flex flex-wrap gap-2">{about.interests.map((i) => <li key={i} className="glass rounded-full px-3 py-1 text-sm">{i}</li>)}</ul></div>
+            <div className="space-y-5 text-muted">{about.summary.map((p, i) => <p key={p} className="bio-point leading-7"><span className="bio-point-icon">{bioIcons[i] || <Activity size={17} />}</span><span>{p}</span></p>)}</div>
+            <div><h3 className="mb-4 flex items-center gap-2 font-medium"><Sparkles size={17} className="text-cyan" />Professional interests</h3><ul className="flex flex-wrap gap-2">{about.interests.map((i) => <li key={i} className="tech-chip rounded-full px-3 py-2 text-sm"><Network size={13} className="text-cyan" />{i}</li>)}</ul><div className="network-line mt-7" /></div>
           </div>
         </Section>
 
@@ -230,8 +236,8 @@ export default function Portfolio() {
           <div className="space-y-8">
             {Object.entries(skills).filter(([k]) => skillCat === "All" || k === skillCat).map(([k, list]) => (
               <div key={k}>
-                <h3 className="mb-3 flex items-center gap-2 font-medium"><Network size={16} className="text-cyan" />{k}</h3>
-                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{list.map((s) => <li key={s} className="glass rounded-lg px-4 py-3 text-sm transition hover:border-cyan">{s}</li>)}</ul>
+                <h3 className="mb-3 flex items-center gap-2 font-medium"><span className="bio-point-icon"><Network size={16} /></span>{k}</h3>
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{list.map((s) => <li key={s} className="glass flex items-center gap-3 rounded-lg px-4 py-3 text-sm transition hover:-translate-y-0.5 hover:border-cyan"><span className="text-cyan"><Activity size={15} /></span>{s}</li>)}</ul>
               </div>))}
           </div>
         </Section>
@@ -242,7 +248,7 @@ export default function Portfolio() {
             {projects.filter((p) => projCat === "All" || p.category === projCat).map((p) => (
               <article key={p.slug} className="glass rounded-2xl p-6">
                 <p className="text-sm text-cyan">{p.context}</p>
-                <h3 className="mt-1 font-display text-lg font-semibold">{p.title}</h3>
+                <h3 className="mt-2 flex items-start gap-2 font-display text-lg font-semibold"><FolderGit2 size={19} className="mt-1 shrink-0 text-cyan" />{p.title}</h3>
                 <p className="mt-3 text-sm text-muted">{p.summary}</p>
                 <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
                 <ul className="mt-4 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="rounded-full bg-blue/15 px-2.5 py-0.5 text-xs">{s}</li>)}</ul>
