@@ -115,44 +115,60 @@ export default function Portfolio() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-blue focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
-      <header className="glass sticky top-0 z-40">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3" aria-label="Main">
-          <a href="#top" className="font-display font-semibold">SRS</a>
-          <ul className="hidden gap-5 text-sm lg:flex">{nav.map((n) => <li key={n}><a href={`#${n}`} className="text-muted hover:text-cyan">{label(n)}</a></li>)}</ul>
+      <header className="site-header sticky top-0 z-40">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main">
+          <a href="#top" className="brand-mark" aria-label="Salman Rahman Sohoz home"><span className="brand-bracket">&lt;</span>Salman<span className="brand-accent">.</span><span className="brand-bracket">/&gt;</span></a>
+          <ul className="hidden items-center gap-7 text-sm lg:flex">{nav.map((n) => <li key={n}><a href={`#${n}`} className="nav-link">{label(n)}</a></li>)}</ul>
           <div className="flex items-center gap-2">
-            <button onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="rounded-lg border border-line p-2">{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
+            <a href="#contact" className="hidden rounded-full border border-cyan/50 px-4 py-2 text-sm font-medium text-cyan transition hover:bg-cyan/10 sm:inline-flex">Let’s connect</a>
+            <button onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="rounded-full border border-line p-2 text-muted transition hover:text-cyan">{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
             <button onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open} className="rounded-lg border border-line p-2 lg:hidden">{open ? <X size={16} /> : <Menu size={16} />}</button>
           </div>
         </nav>
-        {open && <ul className="border-t border-line px-5 pb-3 lg:hidden">{nav.map((n) => <li key={n}><a href={`#${n}`} onClick={() => setOpen(false)} className="block py-2 text-muted">{label(n)}</a></li>)}</ul>}
+        {open && <ul className="mobile-nav border-t border-line px-5 pb-4 lg:hidden">{nav.map((n) => <li key={n}><a href={`#${n}`} onClick={() => setOpen(false)} className="block py-2 nav-link">{label(n)}</a></li>)}</ul>}
       </header>
 
       <main id="main">
-        <section id="top" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-20 md:grid-cols-[1.4fr_1fr]">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <p className="text-cyan">{site.title}</p>
-            <h1 className="mt-3 font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">{site.name}</h1>
-            <p className="mt-5 text-xl text-fg/90">{site.heroLine}</p>
-            <p className="mt-4 max-w-xl text-muted">{site.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={site.cv} download className={`${btn} bg-blue text-white hover:opacity-90`}><Download size={16} />Download CV</a>
-              <a href="#journey" className={`${btn} border border-line hover:border-cyan`}><Compass size={16} />Explore my journey</a>
-              <a href="#contact" className={`${btn} border border-line hover:border-cyan`}><Mail size={16} />Contact me</a>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-5 text-sm">{link(c.linkedin, "LinkedIn", <Linkedin size={16} />)}{link(c.github, "GitHub", <Github size={16} />)}</div>
-            <dl className="mt-10 flex flex-wrap gap-10">
-              <div><dt className="text-sm text-muted">Years as network engineer, BBTSL</dt><dd className="font-display text-3xl font-semibold">~<Counter to={2.8} decimals={1} /></dd></div>
-              <div><dt className="text-sm text-muted">Certifications and courses listed</dt><dd className="font-display text-3xl font-semibold"><Counter to={certifications.length} /></dd></div>
-              <div><dt className="text-sm text-muted">Featured projects</dt><dd className="font-display text-3xl font-semibold"><Counter to={projects.length} /></dd></div>
-            </dl>
-          </motion.div>
-          <div className="glass relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center overflow-hidden rounded-3xl">
-            {site.photo ? <img src={site.photo} alt={`Portrait of ${site.name}`} className="h-full w-full object-cover" /> : (
-              <svg viewBox="0 0 200 200" className="h-full w-full text-cyan" role="img" aria-label="Profile photo placeholder: network topology">
-                <g stroke="currentColor" strokeWidth="1.2" opacity=".5" fill="none"><path d="M100 40 L40 110 M100 40 L160 110 M40 110 L100 160 M160 110 L100 160 M40 110 L160 110" /></g>
-                {[[100, 40], [40, 110], [160, 110], [100, 160]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="9" fill="rgb(var(--blue))" stroke="currentColor" />)}
-                <text x="100" y="105" textAnchor="middle" fontSize="9" fill="currentColor">Add profile photo</text>
-              </svg>)}
+        <section id="top" className="hero-shell relative isolate overflow-hidden">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-glow hero-glow-one" aria-hidden="true" />
+          <div className="hero-glow hero-glow-two" aria-hidden="true" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:pt-20 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:pb-28 lg:pt-24">
+            <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }} className="relative z-10">
+              <div className="status-pill"><span className="status-dot" />Sr. Officer – IT <span className="status-divider">at</span> Sandhani Life Insurance</div>
+              <p className="mt-8 text-sm font-semibold uppercase tracking-[.28em] text-cyan">IT & Network Professional</p>
+              <h1 className="hero-title mt-4 font-display text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.6rem]">
+                Hi, I’m <span className="hero-gradient">{site.name.split(" ")[0]}</span><span className="text-cyan">.</span>
+              </h1>
+              <p className="mt-7 max-w-2xl text-xl font-medium leading-relaxed text-fg/90 sm:text-2xl">{site.heroLine}</p>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">{site.intro} Experienced in Cisco, MikroTik, LAN/WAN, routing, switching, and enterprise IT support.</p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <a href="#projects" className="hero-primary"><span>View my work</span><ExternalLink size={16} /></a>
+                <a href="#contact" className="hero-secondary">Get in touch</a>
+                <a href={site.cv} download className="hero-download"><Download size={18} />Download CV</a>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+                {link(c.github, "GitHub", <Github size={18} />)}
+                {link(c.linkedin, "LinkedIn", <Linkedin size={18} />)}
+                {link(`mailto:${c.email}`, c.email, <Mail size={18} />)}
+                <span className="inline-flex items-center gap-2 text-muted"><MapPin size={17} />Dhaka, Bangladesh</span>
+              </div>
+              <dl className="hero-stats mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line/70 pt-7">
+                <div><dt className="text-xs leading-5 text-muted sm:text-sm">Years in IT & networking</dt><dd className="mt-1 font-display text-3xl font-semibold text-fg">3<span className="text-cyan">+</span></dd></div>
+                <div><dt className="text-xs leading-5 text-muted sm:text-sm">Certifications & courses</dt><dd className="mt-1 font-display text-3xl font-semibold text-fg"><Counter to={certifications.length} /></dd></div>
+                <div><dt className="text-xs leading-5 text-muted sm:text-sm">Featured projects</dt><dd className="mt-1 font-display text-3xl font-semibold text-fg"><Counter to={projects.length} /></dd></div>
+              </dl>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, scale: .96, x: 12 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: .8, delay: .12 }} className="relative mx-auto w-full max-w-[430px] lg:ml-auto">
+              <div className="portrait-orbit portrait-orbit-one" aria-hidden="true" />
+              <div className="portrait-orbit portrait-orbit-two" aria-hidden="true" />
+              <div className="portrait-frame">
+                {site.photo ? <img src={site.photo} alt={`Portrait of ${site.name}`} className="h-full w-full object-cover object-center" /> : <div className="flex h-full items-center justify-center text-cyan"><Network size={64} /></div>}
+                <div className="portrait-caption"><span className="status-dot" /><span><strong>Open to meaningful connections</strong><small>Networking · Infrastructure · IT Operations</small></span></div>
+              </div>
+              <div className="floating-tech floating-tech-top">Cisco <span>•</span> MikroTik</div>
+              <div className="floating-tech floating-tech-bottom">Network &amp; System Administration</div>
+            </motion.div>
           </div>
         </section>
 
