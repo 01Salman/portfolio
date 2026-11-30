@@ -172,7 +172,7 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <Section id="about" title="About me">
+        <Section id="about" title="A bit about me">
           <div className="grid gap-10 md:grid-cols-2">
             <div className="space-y-4 text-muted">{about.summary.map((p) => <p key={p}>{p}</p>)}</div>
             <div><h3 className="mb-3 font-medium">Professional interests</h3><ul className="flex flex-wrap gap-2">{about.interests.map((i) => <li key={i} className="glass rounded-full px-3 py-1 text-sm">{i}</li>)}</ul></div>
