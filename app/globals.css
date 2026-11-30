@@ -8,8 +8,8 @@
   --fg: 15 23 42;
   --muted: 71 85 105;
   --line: 203 213 225;
-  --blue: 5 150 105;
-  --cyan: 13 148 136;
+  --blue: 37 99 235;
+  --cyan: 14 165 233;
 }
 .dark {
   --bg: 5 8 10;
@@ -17,8 +17,8 @@
   --fg: 241 245 249;
   --muted: 157 166 175;
   --line: 48 57 61;
-  --blue: 0 190 145;
-  --cyan: 0 220 177;
+  --blue: 37 134 255;
+  --cyan: 72 180 255;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 body {
@@ -32,15 +32,22 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: .22;
-  background-image: radial-gradient(rgb(var(--cyan) / .18) 1px, transparent 1px);
-  background-size: 28px 28px;
+  opacity: .42;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(var(--cyan) / .42) 1px, transparent 1.8px),
+    linear-gradient(30deg, transparent 49.7%, rgb(var(--cyan) / .10) 49.9%, rgb(var(--cyan) / .10) 50.1%, transparent 50.3%),
+    linear-gradient(150deg, transparent 49.7%, rgb(var(--blue) / .09) 49.9%, rgb(var(--blue) / .09) 50.1%, transparent 50.3%),
+    radial-gradient(ellipse at 50% 0%, rgb(var(--cyan) / .10), transparent 58%);
+  background-size: 42px 42px, 84px 84px, 84px 84px, 100% 680px;
 }
 .glass {
-  background: rgb(var(--surface) / .68);
-  backdrop-filter: blur(14px);
+  background: rgb(var(--surface) / .76);
+  backdrop-filter: blur(16px);
   border: 1px solid rgb(var(--line) / .8);
+  box-shadow: 0 12px 40px rgb(15 50 90 / .045);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
+.glass:hover { border-color: rgb(var(--cyan) / .48); box-shadow: 0 18px 48px rgb(14 165 233 / .10); }
 .site-header {
   background: rgb(var(--bg) / .82);
   border-bottom: 1px solid rgb(var(--line) / .75);
@@ -67,8 +74,9 @@ body::before {
   background-image:
     linear-gradient(rgb(var(--cyan) / .07) 1px, transparent 1px),
     linear-gradient(90deg, rgb(var(--cyan) / .07) 1px, transparent 1px),
-    radial-gradient(circle at 78% 42%, rgb(var(--cyan) / .13), transparent 34%);
-  background-size: 58px 58px, 58px 58px, auto;
+    radial-gradient(circle at 78% 42%, rgb(var(--cyan) / .20), transparent 36%),
+    repeating-conic-gradient(from 210deg at 78% 42%, transparent 0deg 7deg, rgb(var(--cyan) / .045) 7.2deg 7.5deg, transparent 7.8deg 15deg);
+  background-size: 58px 58px, 58px 58px, auto, 100% 100%;
   mask-image: linear-gradient(to bottom, black, transparent 95%);
 }
 .hero-glow {
@@ -107,7 +115,7 @@ body::before {
 .hero-title { letter-spacing: -.065em; }
 .hero-gradient {
   color: transparent;
-  background: linear-gradient(105deg, #00d49a 8%, #00b9c8 58%, #398bff 100%);
+  background: linear-gradient(105deg, #38bdf8 5%, #2586ff 52%, #6366f1 100%);
   background-clip: text;
   -webkit-background-clip: text;
 }
@@ -123,7 +131,7 @@ body::before {
   font-weight: 650;
   transition: transform .2s ease, background .2s ease, border-color .2s ease;
 }
-.hero-primary { background: #f8fafc; color: #101719; }
+.hero-primary { background: linear-gradient(110deg, #38bdf8, #2563eb); color: #fff; box-shadow: 0 10px 30px rgb(37 99 235 / .24); }
 .hero-primary:hover, .hero-secondary:hover, .hero-download:hover { transform: translateY(-2px); }
 .hero-secondary { border: 1px solid rgb(var(--line)); color: rgb(var(--fg)); }
 .hero-secondary:hover { border-color: rgb(var(--cyan) / .7); background: rgb(var(--cyan) / .08); }
@@ -201,3 +209,11 @@ body::before {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* Network-engineer visual language */
+.section-icon { display:inline-flex; width:2.5rem; height:2.5rem; align-items:center; justify-content:center; margin-right:.8rem; border:1px solid rgb(var(--cyan) / .32); border-radius:.85rem; background:rgb(var(--cyan) / .10); color:rgb(var(--cyan)); vertical-align:middle; box-shadow:0 0 24px rgb(var(--cyan) / .08); }
+.bio-point { display:grid; grid-template-columns:2.25rem minmax(0,1fr); gap:.8rem; align-items:start; }
+.bio-point-icon { display:inline-flex; width:2.15rem; height:2.15rem; align-items:center; justify-content:center; border:1px solid rgb(var(--cyan) / .28); border-radius:.75rem; background:rgb(var(--cyan) / .09); color:rgb(var(--cyan)); }
+.tech-chip { display:inline-flex; align-items:center; gap:.45rem; border:1px solid rgb(var(--cyan) / .18); background:rgb(var(--cyan) / .055); transition:transform .2s ease,border-color .2s ease,background .2s ease; }
+.tech-chip:hover { transform:translateY(-2px); border-color:rgb(var(--cyan) / .55); background:rgb(var(--cyan) / .12); }
