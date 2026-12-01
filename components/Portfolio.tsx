@@ -123,8 +123,11 @@ export default function Portfolio() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-blue focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
       <header className="site-header sticky top-0 z-40">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main">
-          <a href="#top" className="brand-mark" aria-label="Salman Rahman Sohoz home"><span className="brand-bracket">&lt;</span>Salman<span className="brand-accent">.</span><span className="brand-bracket">/&gt;</span></a>
-          <ul className="hidden items-center gap-7 text-sm lg:flex">{nav.map((n) => <li key={n}><a href={`#${n}`} className="nav-link">{label(n)}</a></li>)}</ul>
+          <a href="#top" className="brand-lockup group" aria-label="Salman Rahman Sohoz home">
+            <img src="/sr-network-logo.svg" alt="" width="46" height="46" className="brand-logo" />
+            <span className="brand-copy"><span className="brand-name">Salman Rahman Sohoz</span><span className="brand-role">NETWORK ENGINEER</span></span>
+          </a>
+          <ul className="hidden items-center gap-3.5 text-xs xl:gap-4 lg:flex">{nav.map((n) => <li key={n}><a href={`#${n}`} className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap"><span className="nav-icon">{sectionIcons[n]}</span><span>{label(n)}</span></a></li>)}</ul>
           <div className="flex items-center gap-2">
             <a href="#contact" className="hidden rounded-full border border-cyan/50 px-4 py-2 text-sm font-medium text-cyan transition hover:bg-cyan/10 sm:inline-flex">Let’s connect</a>
             <button onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="rounded-full border border-line p-2 text-muted transition hover:text-cyan">{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
