@@ -217,3 +217,20 @@ body::before {
 .bio-point-icon { display:inline-flex; width:2.15rem; height:2.15rem; align-items:center; justify-content:center; border:1px solid rgb(var(--cyan) / .28); border-radius:.75rem; background:rgb(var(--cyan) / .09); color:rgb(var(--cyan)); }
 .tech-chip { display:inline-flex; align-items:center; gap:.45rem; border:1px solid rgb(var(--cyan) / .18); background:rgb(var(--cyan) / .055); transition:transform .2s ease,border-color .2s ease,background .2s ease; }
 .tech-chip:hover { transform:translateY(-2px); border-color:rgb(var(--cyan) / .55); background:rgb(var(--cyan) / .12); }
+
+
+/* SR networking navbar identity */
+.brand-lockup { display:inline-flex; align-items:center; gap:.7rem; min-width:max-content; text-decoration:none; }
+.brand-logo { width:46px; height:46px; flex:0 0 46px; object-fit:contain; border-radius:12px; box-shadow:0 0 0 1px rgb(var(--cyan) / .3), 0 0 18px rgb(var(--cyan) / .16); transition:transform .25s ease,box-shadow .25s ease; }
+.brand-lockup:hover .brand-logo { transform:translateY(-1px) scale(1.035); box-shadow:0 0 0 1px rgb(var(--cyan) / .65),0 0 26px rgb(var(--cyan) / .34); }
+.brand-copy { display:flex; flex-direction:column; gap:.22rem; line-height:1.1; }
+.brand-name { color:rgb(var(--fg)); font-size:.98rem; font-weight:650; letter-spacing:-.025em; white-space:nowrap; }
+.brand-role { color:rgb(var(--cyan)); font-size:.62rem; font-weight:750; letter-spacing:.19em; white-space:nowrap; }
+.nav-icon { display:inline-flex; color:rgb(var(--cyan) / .9); transition:transform .2s ease,color .2s ease; }
+.nav-link:hover .nav-icon { transform:translateY(-1px); color:rgb(var(--cyan)); }
+@media (max-width: 639px) {
+  .brand-lockup { gap:.55rem; }
+  .brand-logo { width:42px; height:42px; flex-basis:42px; }
+  .brand-name { font-size:.82rem; }
+  .brand-role { font-size:.55rem; letter-spacing:.16em; }
+}
