@@ -131,7 +131,7 @@ export const certifications: Cert[] = [
   { name: "MikroTik Certified Security Engineer (MTCSE)", group: "Networking", issuer: "MikroTik", date: "February 7, 2025 · Expires February 7, 2028", id: "2502SE5475", url: "https://mikrotik.com/certificates", image: "/images/MTCSE.jpg" },
   { name: "Cisco Certified Network Associate (CCNA)", group: "Networking", issuer: "Cisco", date: "", id: "", url: "", image: "" },
   { name: "Introduction to ITIL® V4", group: "Professional Courses", issuer: "Simplilearn", date: "July 2026 · Expired July 2026", id: "", url: "", image: "/images/ITIL.jpg", skills: ["IT Service Management", "Incident Management", "Problem Management", "Issue Management", "Service Desk Operations"] },
-  { name: "System Administration and IT Infrastructure Services", group: "Professional Courses", issuer: "Google (via Coursera)", date: "December 23, 2023 · Expired January 2024", id: "WK9BUPRCD7J", url: "https://www.coursera.org/verify/WK9BUPRCD7J", image: "/images/System-Administration_Cer.webp" },
+  { name: "System Administration and IT Infrastructure Services", group: "Professional Courses", issuer: "Google (via Coursera)", date: "December 23, 2023 · Expired January 2024", id: "WK9BUPRCD7J", url: "https://www.coursera.org/verify/WK9BUPRCD7J", image: "/images/System-Administration_Cer.jpg", skills: ["IT Service Management", "IT Service Delivery", "2nd Line IT Support", "IT Support Fundamentals", "Identity & Access Management (IAM)"] },
 ];
 
 export const skills: Record<string, string[]> = {
