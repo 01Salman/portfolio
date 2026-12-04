@@ -228,6 +228,7 @@ export default function Portfolio() {
                 <dl className="mt-3 space-y-1 text-sm text-muted">
                   <div>Issuer: {ph(x.issuer)}</div><div>Issued: {ph(x.date)}</div><div>Credential ID: {ph(x.id)}</div>
                 </dl>
+                {x.skills?.length ? <div className="mt-4"><h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">Skills</h4><div className="flex flex-wrap gap-2">{x.skills.map((skill) => <span key={skill} className="rounded-full border border-line px-2.5 py-1 text-xs text-muted">{skill}</span>)}</div></div> : null}
                 {x.url ? <a href={x.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm text-cyan">Verify credential <ExternalLink size={14} /></a>
                   : <p className="mt-4 text-sm text-muted/70">Verification link not added yet</p>}
               </article>))}
