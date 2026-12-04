@@ -128,7 +128,7 @@ export type Cert = { name: string; group: "Networking" | "Professional Courses";
 export const certifications: Cert[] = [
   { name: "MikroTik Certified Network Associate (MTCNA)", group: "Networking", issuer: "MikroTik", date: "", id: "", url: "", image: "" },
   { name: "MikroTik Certified Routing Engineer (MTCRE)", group: "Networking", issuer: "MikroTik", date: "", id: "", url: "", image: "" },
-  { name: "MikroTik Certified Security Engineer (MTCSE)", group: "Networking", issuer: "MikroTik", date: "February 7, 2025 · Expires February 7, 2028", id: "2502SE5475", url: "https://mikrotik.com/certificates", image: "" },
+  { name: "MikroTik Certified Security Engineer (MTCSE)", group: "Networking", issuer: "MikroTik", date: "February 7, 2025 · Expires February 7, 2028", id: "2502SE5475", url: "https://mikrotik.com/certificates", image: "/images/MTCSE.jfif" },
   { name: "Cisco Certified Network Associate (CCNA)", group: "Networking", issuer: "Cisco", date: "", id: "", url: "", image: "" },
   { name: "Introduction to ITIL® V4", group: "Professional Courses", issuer: "", date: "", id: "", url: "", image: "" },
   { name: "Basic System Administration and IT Infrastructure Services", group: "Professional Courses", issuer: "", date: "", id: "", url: "", image: "" },
