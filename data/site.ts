@@ -126,8 +126,8 @@ export const experience = [
 
 export type Cert = { name: string; group: "Networking" | "Professional Courses"; issuer: string; date: string; id: string; url: string; image: string };
 export const certifications: Cert[] = [
-  { name: "MikroTik Certified Network Associate (MTCNA)", group: "Networking", issuer: "MikroTik", date: "January 24, 2025 · Expires January 24, 2028", id: "2501NA8344", url: "https://mikrotik.com/training/certificates/c428344c38e3913de187", image: "" },
-  { name: "MikroTik Certified Routing Engineer (MTCRE)", group: "Networking", issuer: "MikroTik", date: "", id: "", url: "", image: "" },
+  { name: "MikroTik Certified Network Associate (MTCNA)", group: "Networking", issuer: "MikroTik", date: "January 24, 2025 · Expires January 24, 2028", id: "2501NA8344", url: "https://mikrotik.com/training/certificates/c428344c38e3913de187", image: "/images/MTCNA.jpg" },
+  { name: "MikroTik Certified Routing Engineer (MTCRE)", group: "Networking", issuer: "MikroTik", date: "", id: "", url: "", image: "/images/MTCRE.jpg" },
   { name: "MikroTik Certified Security Engineer (MTCSE)", group: "Networking", issuer: "MikroTik", date: "February 7, 2025 · Expires February 7, 2028", id: "2502SE5475", url: "https://mikrotik.com/certificates", image: "/images/MTCSE.jpg" },
   { name: "Cisco Certified Network Associate (CCNA)", group: "Networking", issuer: "Cisco", date: "", id: "", url: "", image: "" },
   { name: "Introduction to ITIL® V4", group: "Professional Courses", issuer: "", date: "", id: "", url: "", image: "" },
