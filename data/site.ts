@@ -167,10 +167,15 @@ export const achievements = [
 ];
 
 export const timeline = [
-  { when: "TODO: years", title: "Undergraduate Education", detail: "Faridpur Engineering College, B.Sc. in CSE" },
-  { when: "TODO: years", title: "Professional Certification Development", detail: "MikroTik (MTCNA, MTCRE, MTCSE), CCNA, ITIL V4, System Administration" },
-  { when: "TODO: years", title: "Postgraduate Education", detail: "Jahangirnagar University, PMIT (ongoing)" },
-  { when: "TODO: years", title: "Professional Career: BBTSL", detail: "Deputy Network Engineer, approximately 2.8 years" },
-  { when: "TODO: years", title: "Professional Career: Sandhani Life Insurance", detail: "Sr. Officer – IT, Head Office (current)" },
-  { when: "TODO: years", title: "Technical Projects and Professional Development", detail: "Zabbix monitoring project and ongoing learning" },
-];
+  { when: "February 2018 – November 2023", title: "Undergraduate Education – B.Sc. in Computer Science & Engineering", detail: "Faridpur Engineering College (Dhaka University affiliated). CGPA: 3.01/4.00." },
+  { when: "July 2023 – December 2023", title: "IT Support Internship – Digicon Technologies Ltd.", detail: "Information Technology Executive Intern, Mirpur-12, Dhaka. Supported hardware and software troubleshooting and system integration in a BPO/data-entry environment." },
+  { when: "December 23, 2023", title: "Google Course Certificate – System Administration and IT Infrastructure Services", detail: "Google via Coursera. Credential ID: WK9BUPRCD7J. Covered IT service management, IT service delivery, 2nd-line IT support, IT support fundamentals, and identity & access management." },
+  { when: "January 2024 – September 2026", title: "Professional Career – BBTSL (Ispahani Enterprise)", detail: "Network engineering and IT infrastructure experience, progressing in the Deputy Network Engineer role. Approximately 2.8 years of enterprise network operations, MikroTik/Cisco networking, LAN/WAN troubleshooting, redundancy, and infrastructure support." },
+  { when: "January 24, 2025 – January 24, 2028", title: "MikroTik Certified Network Associate (MTCNA)", detail: "MikroTik certification. Credential ID: 2501NA8344. Focus areas include networking, static routing, DHCP, NAT, and TCP/IP. Verify: https://mikrotik.com/training/certificates/c428344c38e3913de187" },
+  { when: "February 7, 2025 – February 7, 2028", title: "MikroTik Certified Security Engineer (MTCSE)", detail: "MikroTik certification. Credential ID: 2502SE5475. Skills include firewalls, network security, SSH, secure communications, and access management." },
+  { when: "Date not provided", title: "MikroTik Certified Routing Engineer (MTCRE) and Cisco CCNA", detail: "Professional networking certifications listed in the portfolio. MTCRE issue/expiry details and CCNA credential dates have not yet been supplied." },
+  { when: "December 2025 – December 2026", title: "Postgraduate Education – Professional Master's in Information Technology (PMIT)", detail: "Institute of Information Technology, Jahangirnagar University. CGPA: 3.56/4.00. Ongoing; expected completion December 2026." },
+  { when: "July 2026", title: "Introduction to ITIL® V4 – Simplilearn", detail: "Course certificate. Skills include IT service management, incident management, problem management, issue management, and service desk operations. Expiry shown as July 2026 in the supplied details." },
+  { when: "September 2026 – Present", title: "Professional Career – Sandhani Life Insurance Company Ltd.", detail: "Sr. Officer – IT, Head Office. Supporting IT operations, infrastructure, network and system administration, and technical support." },
+  { when: "November 2026 – Present", title: "Technical Project – Smart Network Monitoring and Automated Alerting System", detail: "PMIT project at Jahangirnagar University. Implemented Zabbix in a Linux/Ubuntu environment with email notifications and Zabbix alerting; project report and final submission scheduled for December 2026." },
+];;
