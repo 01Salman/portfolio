@@ -234,3 +234,43 @@ body::before {
   .brand-name { font-size:.82rem; }
   .brand-role { font-size:.55rem; letter-spacing:.16em; }
 }
+
+
+/* Refined, compact network-engineering portfolio layout */
+body::before {
+  opacity: .34;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(var(--cyan) / .52) 1px, transparent 1.9px),
+    linear-gradient(30deg, transparent 49.7%, rgb(var(--cyan) / .12) 49.9%, rgb(var(--cyan) / .12) 50.1%, transparent 50.3%),
+    linear-gradient(150deg, transparent 49.7%, rgb(var(--blue) / .10) 49.9%, rgb(var(--blue) / .10) 50.1%, transparent 50.3%),
+    radial-gradient(ellipse at 12% 12%, rgb(var(--cyan) / .12), transparent 34%),
+    radial-gradient(ellipse at 88% 42%, rgb(var(--blue) / .10), transparent 38%);
+  background-size: 38px 38px, 76px 76px, 76px 76px, 100% 760px, 100% 900px;
+}
+.portfolio-section { isolation: isolate; }
+.portfolio-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 2.5rem;
+  right: max(1rem, calc((100vw - 76rem) / 2));
+  width: min(22rem, 38vw);
+  height: 13rem;
+  opacity: .42;
+  background:
+    radial-gradient(circle, rgb(var(--cyan) / .55) 1px, transparent 2px) 0 0 / 22px 22px,
+    linear-gradient(135deg, transparent 48%, rgb(var(--cyan) / .12) 49.5%, rgb(var(--cyan) / .12) 50.5%, transparent 52%);
+  mask-image: radial-gradient(ellipse at top right, black, transparent 72%);
+}
+.hero-shell {
+  background:
+    radial-gradient(ellipse at 78% 42%, rgb(var(--cyan) / .085), transparent 38%),
+    linear-gradient(135deg, rgb(var(--bg)), rgb(var(--bg) / .94));
+}
+.hero-title { letter-spacing: -.055em; }
+@media (max-width: 1023px) { .portfolio-section::before { opacity: .2; width: 45vw; } }
+@media (max-width: 640px) {
+  .portfolio-section::before { display: none; }
+  .hero-title { font-size: clamp(2.7rem, 11vw, 4rem); }
+}
