@@ -200,21 +200,26 @@ export default function Portfolio() {
         </section>
 
         <Section id="about" title="A bit about me">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr]">
+          <div className="grid gap-7 lg:grid-cols-2 lg:items-start">
             <div className="space-y-3 text-muted">{about.summary.map((p, i) => <p key={p} className="bio-point leading-7"><span className="bio-point-icon">{bioIcons[i] || <Activity size={17} />}</span><span>{p}</span></p>)}</div>
-            <div className="space-y-7">
-              <div>
+            <div className="space-y-6">
+              <div className="rounded-2xl border border-line/80 bg-surface/35 p-4 sm:p-5">
                 <h3 className="mb-4 flex items-center gap-2 font-semibold"><Sparkles size={18} className="text-cyan" />Professional interests</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {about.interests.map((group) => <div key={group.group} className="interest-panel rounded-xl border border-line/80 bg-surface/40 p-4">
-                    <h4 className="mb-3 text-xs font-bold uppercase tracking-[.12em] text-cyan">{group.group}</h4>
-                    <ul className="space-y-2.5">{group.items.map((item) => <li key={item} className="flex items-center gap-2.5 text-sm text-fg/90"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan/10 text-cyan">{interestIcons[item] || <Network size={16} />}</span><span>{item}</span></li>)}</ul>
-                  </div>)}
-                </div>
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
+                  {about.interests.map((item) => <li key={item} className="flex min-w-0 items-center gap-2.5 text-sm text-fg/90">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan/10 text-cyan">{interestIcons[item] || <Network size={16} />}</span>
+                    <span className="leading-snug">{item}</span>
+                  </li>)}
+                </ul>
               </div>
-              <div>
+              <div className="rounded-2xl border border-line/80 bg-surface/35 p-4 sm:p-5">
                 <h3 className="mb-4 flex items-center gap-2 font-semibold"><Compass size={18} className="text-cyan" />Personal interests</h3>
-                <ul className="grid gap-3 sm:grid-cols-2">{about.personalInterests.map((item) => <li key={item} className="personal-interest-card flex items-center gap-3 rounded-xl border border-line/80 bg-surface/50 p-3.5 text-sm text-fg/90 transition hover:-translate-y-0.5 hover:border-cyan/60"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue/15 text-cyan">{personalIcons[item] || <Sparkles size={19} />}</span><span className="font-medium">{item}</span></li>)}</ul>
+                <ul className="grid grid-cols-2 gap-3">
+                  {about.personalInterests.map((item) => <li key={item} className="flex min-h-[68px] items-center gap-3 rounded-xl border border-line/70 bg-surface/55 p-3 text-sm text-fg/90 transition hover:border-cyan/60">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue/15 text-cyan">{personalIcons[item] || <Sparkles size={19} />}</span>
+                    <span className="font-medium leading-snug">{item}</span>
+                  </li>)}
+                </ul>
               </div>
             </div>
           </div>
