@@ -3,9 +3,9 @@ export const site = {
   name: "Salman Rahman Sohoz",
   title: "IT & Network Engineer",
   roles: "IT & Network Engineer | Network & System Administration | IT Infrastructure Specialist",
-  tagline: "Building Reliable IT Infrastructure, Connecting Networks, and Enabling Digital Transformation.",
-  heroLine: "Connecting Infrastructure. Solving Technical Challenges. Enabling Digital Transformation.",
-  intro: "IT professional with experience in enterprise networking, IT infrastructure, system administration, network troubleshooting, and technical support.",
+  tagline: "Reliable networks. Secure systems. Seamless operations.",
+  heroLine: "Connecting infrastructure. Securing systems. Keeping business moving.",
+  intro: "IT professional with 3+ years of hands-on experience across enterprise networking, infrastructure operations, system administration, and technical support. Skilled in Cisco, MikroTik, LAN/WAN, routing, switching, and network troubleshooting.",
   photo: "/images/ss_pic.jpeg",
   cv: "/cv/Salman-Rahman-Sohoz-CV.pdf", // add this file to /public/cv
   contact: { email: "shz.salman11@gmail.com", phone: "+88 01758293509", linkedin: "https://www.linkedin.com/in/salman-rahman-0921ba383/", github: "https://github.com/01Salman", location: "Bangladesh" },
@@ -13,10 +13,8 @@ export const site = {
 
 export const about = {
   summary: [
-    "I’m Salman, a Network & Systems Professional with 3+ years of hands-on experience in enterprise network operations, IT infrastructure management, system administration, and technical troubleshooting.",
-    "My technical expertise includes Cisco and MikroTik networking, TCP/IP, VLAN implementation, routing and switching, LAN/WAN infrastructure, network optimization, and connectivity troubleshooting. I’m particularly interested in designing, managing, and maintaining reliable, secure, and high-availability enterprise IT environments.",
-    "Throughout my professional journey, I’ve gained practical experience in MikroTik-based network infrastructure deployment, LAN/WAN troubleshooting, network redundancy and failover implementation, infrastructure monitoring, and automated alerting using Zabbix in a Linux environment.",
-    "I’m continuously expanding my knowledge of network security, Linux system administration, infrastructure automation, proactive monitoring, and enterprise network management—with a focus on building resilient, efficient, and secure IT infrastructures."
+    "I’m Salman, a Network & Systems Professional with 3+ years of experience in enterprise network operations, IT infrastructure, system administration, and technical support. I work with Cisco and MikroTik technologies across TCP/IP, VLANs, routing, switching, and LAN/WAN environments.",
+    "My experience includes infrastructure deployment, network redundancy and failover, connectivity troubleshooting, and proactive monitoring with Zabbix in a Linux environment. I’m focused on building secure, resilient, and highly available IT services while continuing to grow in network security, Linux administration, and infrastructure automation."
   ],
   interests: [
     "Network & System Administration",
