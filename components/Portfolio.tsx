@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, animate, useReducedMotion } from "framer-motion";
-import { Sun, Moon, Menu, X, ArrowUp, Download, Compass, Mail, Phone, MapPin, Linkedin, Github, ShieldCheck, ExternalLink, GraduationCap, Briefcase, Network, UserRound, Award, FolderGit2, Trophy, Milestone, Router, Server, Shield, Activity, Sparkles } from "lucide-react";
+import { Sun, Moon, Menu, X, ArrowUp, Download, Compass, Mail, Phone, MapPin, Linkedin, Github, ShieldCheck, ExternalLink, GraduationCap, Briefcase, Network, UserRound, Award, FolderGit2, Trophy, Milestone, Router, Server, Shield, Activity, Sparkles, Cable, LockKeyhole, Laptop, Plane, Bike, Cpu, Wrench, Route, MonitorCog } from "lucide-react";
 import { site, about, education, experience, certifications, skills, projects, achievements, timeline } from "@/data/site";
 
 const nav = ["about", "education", "experience", "certifications", "projects"];
@@ -13,6 +13,24 @@ const sectionIcons: Record<string, React.ReactNode> = {
   achievements: <Trophy size={20} />, journey: <Milestone size={20} />, contact: <Mail size={20} />
 };
 const bioIcons = [<Network size={17} />, <Router size={17} />, <Server size={17} />, <Shield size={17} />];
+const interestIcons: Record<string, React.ReactNode> = {
+  "Network & System Administration": <Network size={16} />,
+  "Cisco": <Router size={16} />,
+  "MikroTik": <Cable size={16} />,
+  "Routing & Switching": <Route size={16} />,
+  "IT Infrastructure": <Server size={16} />,
+  "Network Security": <Shield size={16} />,
+  "Firewall & Access Control": <LockKeyhole size={16} />,
+  "IT Security Fundamentals": <ShieldCheck size={16} />,
+  "Troubleshooting": <Activity size={16} />,
+  "Basic Linux": <Laptop size={16} />,
+};
+const personalIcons: Record<string, React.ReactNode> = {
+  "Traveling": <Plane size={19} />,
+  "Bike Riding": <Bike size={19} />,
+  "Exploring New Technologies": <Cpu size={19} />,
+  "Troubleshooting Technical Problems": <Wrench size={19} />,
+};
 
 function Counter({ to, decimals = 0, prefix = "" }: { to: number; decimals?: number; prefix?: string }) {
   const [v, setV] = useState(0);
@@ -182,9 +200,23 @@ export default function Portfolio() {
         </section>
 
         <Section id="about" title="A bit about me">
-          <div className="grid gap-10 md:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.05fr]">
             <div className="space-y-3 text-muted">{about.summary.map((p, i) => <p key={p} className="bio-point leading-7"><span className="bio-point-icon">{bioIcons[i] || <Activity size={17} />}</span><span>{p}</span></p>)}</div>
-            <div><h3 className="mb-4 flex items-center gap-2 font-medium"><Sparkles size={17} className="text-cyan" />Professional interests</h3><ul className="flex flex-wrap gap-2">{about.interests.map((i) => <li key={i} className="tech-chip rounded-full px-3 py-2 text-sm"><Network size={13} className="text-cyan" />{i}</li>)}</ul><div className="network-line mt-7" /></div>
+            <div className="space-y-7">
+              <div>
+                <h3 className="mb-4 flex items-center gap-2 font-semibold"><Sparkles size={18} className="text-cyan" />Professional interests</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {about.interests.map((group) => <div key={group.group} className="interest-panel rounded-xl border border-line/80 bg-surface/40 p-4">
+                    <h4 className="mb-3 text-xs font-bold uppercase tracking-[.12em] text-cyan">{group.group}</h4>
+                    <ul className="space-y-2.5">{group.items.map((item) => <li key={item} className="flex items-center gap-2.5 text-sm text-fg/90"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-cyan/10 text-cyan">{interestIcons[item] || <Network size={16} />}</span><span>{item}</span></li>)}</ul>
+                  </div>)}
+                </div>
+              </div>
+              <div>
+                <h3 className="mb-4 flex items-center gap-2 font-semibold"><Compass size={18} className="text-cyan" />Personal interests</h3>
+                <ul className="grid gap-3 sm:grid-cols-2">{about.personalInterests.map((item) => <li key={item} className="personal-interest-card flex items-center gap-3 rounded-xl border border-line/80 bg-surface/50 p-3.5 text-sm text-fg/90 transition hover:-translate-y-0.5 hover:border-cyan/60"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue/15 text-cyan">{personalIcons[item] || <Sparkles size={19} />}</span><span className="font-medium">{item}</span></li>)}</ul>
+              </div>
+            </div>
           </div>
         </Section>
 
