@@ -266,7 +266,7 @@ export default function Portfolio() {
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{achievements.map((a) => <li key={a.title} className="glass rounded-2xl p-5"><h3 className="font-medium">{a.title}</h3><p className="mt-2 text-sm text-muted">{a.detail}</p></li>)}</ul>
         </Section>
 
-        <Section id="journey" title="Career & academic timeline" intro="Dates are placeholders until verified. Edit them in data/site.ts.">
+        <Section id="journey" title="Career & academic timeline" intro="A dated overview of my academic journey, professional certifications, career progression, and technical projects.">
           <ol className="space-y-8 border-l border-line pl-6">
             {timeline.map((t, i) => (
               <motion.li key={t.title} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }} className="relative">
