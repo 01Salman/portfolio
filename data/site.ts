@@ -17,16 +17,15 @@ export const about = {
     "My experience includes infrastructure deployment, network redundancy and failover, connectivity troubleshooting, and proactive monitoring with Zabbix in a Linux environment. I’m focused on building secure, resilient, and highly available IT services while continuing to grow in network security, Linux administration, and infrastructure automation."
   ],
   interests: [
-    "Network & System Administration",
-    "Cisco",
-    "MikroTik",
-    "Routing & Switching",
-    "Basic Linux",
-    "IT Security Fundamentals",
-    "Network Security",
-    "Firewall & Access Control",
-    "Troubleshooting",
-    "IT Infrastructure"
+    { group: "Networking & Infrastructure", items: ["Network & System Administration", "Cisco", "MikroTik", "Routing & Switching", "IT Infrastructure"] },
+    { group: "Security & Operations", items: ["Network Security", "Firewall & Access Control", "IT Security Fundamentals", "Troubleshooting"] },
+    { group: "Systems & Platforms", items: ["Basic Linux"] }
+  ],
+  personalInterests: [
+    "Traveling",
+    "Bike Riding",
+    "Exploring New Technologies",
+    "Troubleshooting Technical Problems"
   ],
 };
 
