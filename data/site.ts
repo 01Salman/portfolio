@@ -14,7 +14,8 @@ export const site = {
 export const about = {
   summary: [
     "I’m Salman, a Network & Systems Professional with 3+ years of experience in enterprise network operations, IT infrastructure, system administration, and technical support. I work with Cisco and MikroTik technologies across TCP/IP, VLANs, routing, switching, and LAN/WAN environments.",
-    "My experience includes infrastructure deployment, network redundancy and failover, connectivity troubleshooting, and proactive monitoring with Zabbix in a Linux environment. I’m focused on building secure, resilient, and highly available IT services while continuing to grow in network security, Linux administration, and infrastructure automation."
+    "My experience includes infrastructure deployment, network redundancy and failover, connectivity troubleshooting, and proactive monitoring with Zabbix in a Linux environment. I’m focused on building secure, resilient, and highly available IT services while continuing to grow in network security, Linux administration, and infrastructure automation.",
+    "Across my professional roles, I have supported day-to-day enterprise network and system operations, technical issue resolution, and infrastructure service continuity. I value structured troubleshooting, clear documentation, and practical solutions that help minimize downtime and keep business operations running smoothly. I’m committed to continuous learning and applying new technologies to improve network performance, security, and operational efficiency."
   ],
   interests: [
     "Network & System Administration",
