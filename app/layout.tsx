@@ -9,7 +9,8 @@ const url = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
-  title: `${site.name} | ${site.title}`,\n  icons: { icon: "/sr-network-logo.svg", shortcut: "/sr-network-logo.svg", apple: "/sr-network-logo.svg" },
+  title: `${site.name} | ${site.title}`,
+  icons: { icon: "/sr-network-logo.svg", shortcut: "/sr-network-logo.svg", apple: "/sr-network-logo.svg" },
   description: site.tagline,
   openGraph: { title: site.name, description: site.tagline, type: "website", url },
   twitter: { card: "summary", title: site.name, description: site.tagline },
