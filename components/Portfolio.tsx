@@ -4,7 +4,7 @@ import { motion, animate, useReducedMotion } from "framer-motion";
 import { Sun, Moon, Menu, X, ArrowUp, Download, Compass, Mail, Phone, MapPin, Linkedin, Github, ShieldCheck, ExternalLink, GraduationCap, Briefcase, Network, UserRound, Award, FolderGit2, Trophy, Milestone, Router, Server, Shield, Activity, Sparkles } from "lucide-react";
 import { site, about, education, experience, certifications, skills, projects, achievements, timeline } from "@/data/site";
 
-const nav = ["about", "education", "experience", "certifications", "skills", "projects", "achievements", "journey", "contact"];
+const nav = ["about", "education", "experience", "certifications", "projects"];
 const label = (s: string) => (s === "journey" ? "Timeline" : s[0].toUpperCase() + s.slice(1));
 const ph = (v: string, t = "Not provided yet") => v || t;
 const sectionIcons: Record<string, React.ReactNode> = {
@@ -27,10 +27,10 @@ function Counter({ to, decimals = 0, prefix = "" }: { to: number; decimals?: num
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-6xl px-5 py-20">
+    <section id={id} className="portfolio-section relative mx-auto max-w-6xl px-5 py-14 sm:py-16">
       <h2 className="flex items-center font-display text-3xl font-semibold tracking-tight sm:text-4xl"><span className="section-icon">{sectionIcons[id] || <Activity size={20} />}</span>{title}</h2>
       {intro && <p className="mt-3 max-w-2xl text-muted">{intro}</p>}
-      <div className="mt-10">{children}</div>
+      <div className="mt-7 sm:mt-8">{children}</div>
     </section>
   );
 }
@@ -122,12 +122,12 @@ export default function Portfolio() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-blue focus:px-3 focus:py-2 focus:text-white">Skip to content</a>
       <header className="site-header sticky top-0 z-40">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8" aria-label="Main">
           <a href="#top" className="brand-lockup group" aria-label="Salman Rahman Sohoz home">
             <img src="/sr-network-logo.svg" alt="" width="46" height="46" className="brand-logo" />
             <span className="brand-copy"><span className="brand-name">Salman Rahman Sohoz</span><span className="brand-role">NETWORK ENGINEER</span></span>
           </a>
-          <ul className="hidden items-center gap-3.5 text-xs xl:gap-4 lg:flex">{nav.map((n) => <li key={n}><a href={`#${n}`} className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap"><span className="nav-icon">{sectionIcons[n]}</span><span>{label(n)}</span></a></li>)}</ul>
+          <ul className="hidden items-center gap-4 text-sm xl:gap-5 lg:flex">{nav.map((n) => <li key={n}><a href={`#${n}`} className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap"><span className="nav-icon">{sectionIcons[n]}</span><span>{label(n)}</span></a></li>)}</ul>
           <div className="flex items-center gap-2">
             <a href="#contact" className="hidden rounded-full border border-cyan/50 px-4 py-2 text-sm font-medium text-cyan transition hover:bg-cyan/10 sm:inline-flex">Let’s connect</a>
             <button onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} className="rounded-full border border-line p-2 text-muted transition hover:text-cyan">{dark ? <Sun size={16} /> : <Moon size={16} />}</button>
@@ -142,27 +142,27 @@ export default function Portfolio() {
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-glow hero-glow-one" aria-hidden="true" />
           <div className="hero-glow hero-glow-two" aria-hidden="true" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:pt-20 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:pb-28 lg:pt-24">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-9 px-5 pb-14 pt-12 sm:pt-14 lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:pb-16 lg:pt-16">
             <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }} className="relative z-10">
               <div className="status-pill"><span className="status-dot" />Sr. Officer – IT <span className="status-divider">at</span> Sandhani Life Insurance</div>
-              <p className="mt-8 text-sm font-semibold uppercase tracking-[.28em] text-cyan">IT & Network Professional</p>
-              <h1 className="hero-title mt-4 font-display text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.6rem]">
+              <p className="mt-6 text-xs font-bold uppercase tracking-[.24em] text-cyan sm:text-sm">Network &amp; Systems Engineer · IT Infrastructure</p>
+              <h1 className="hero-title mt-3 font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
                 Hi, I’m <span className="hero-gradient">{site.name.split(" ")[0]}</span><span className="text-cyan">.</span>
               </h1>
-              <p className="mt-7 max-w-2xl text-xl font-medium leading-relaxed text-fg/90 sm:text-2xl">{site.heroLine}</p>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">{site.intro} Experienced in Cisco, MikroTik, LAN/WAN, routing, switching, and enterprise IT support.</p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <p className="mt-4 max-w-xl text-lg font-semibold leading-snug text-fg/90 sm:text-xl">{site.heroLine}</p>
+              <p className="mt-3 max-w-xl text-sm leading-7 text-muted sm:text-base">{site.intro}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a href="#projects" className="hero-primary"><span>View my work</span><ExternalLink size={16} /></a>
                 <a href="#contact" className="hero-secondary">Get in touch</a>
                 <a href={site.cv} download className="hero-download"><Download size={18} />Download CV</a>
               </div>
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm">
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
                 {link(c.github, "GitHub", <Github size={18} />)}
                 {link(c.linkedin, "LinkedIn", <Linkedin size={18} />)}
                 {link(`mailto:${c.email}`, c.email, <Mail size={18} />)}
                 <span className="inline-flex items-center gap-2 text-muted"><MapPin size={17} />Dhaka, Bangladesh</span>
               </div>
-              <dl className="hero-stats mt-12 grid max-w-xl grid-cols-3 gap-4 border-t border-line/70 pt-7">
+              <dl className="hero-stats mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-line/70 pt-5">
                 <div><dt className="text-xs leading-5 text-muted sm:text-sm">Years in IT & networking</dt><dd className="mt-1 font-display text-3xl font-semibold text-fg">3<span className="text-cyan">+</span></dd></div>
                 <div><dt className="text-xs leading-5 text-muted sm:text-sm">Certifications & courses</dt><dd className="mt-1 font-display text-3xl font-semibold text-fg"><Counter to={certifications.length} /></dd></div>
                 <div><dt className="text-xs leading-5 text-muted sm:text-sm">Featured projects</dt><dd className="mt-1 font-display text-3xl font-semibold text-fg"><Counter to={projects.length} /></dd></div>
@@ -183,7 +183,7 @@ export default function Portfolio() {
 
         <Section id="about" title="A bit about me">
           <div className="grid gap-10 md:grid-cols-2">
-            <div className="space-y-5 text-muted">{about.summary.map((p, i) => <p key={p} className="bio-point leading-7"><span className="bio-point-icon">{bioIcons[i] || <Activity size={17} />}</span><span>{p}</span></p>)}</div>
+            <div className="space-y-3 text-muted">{about.summary.map((p, i) => <p key={p} className="bio-point leading-7"><span className="bio-point-icon">{bioIcons[i] || <Activity size={17} />}</span><span>{p}</span></p>)}</div>
             <div><h3 className="mb-4 flex items-center gap-2 font-medium"><Sparkles size={17} className="text-cyan" />Professional interests</h3><ul className="flex flex-wrap gap-2">{about.interests.map((i) => <li key={i} className="tech-chip rounded-full px-3 py-2 text-sm"><Network size={13} className="text-cyan" />{i}</li>)}</ul><div className="network-line mt-7" /></div>
           </div>
         </Section>
