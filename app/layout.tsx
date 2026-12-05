@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 const display = Sora({ subsets: ["latin"], variable: "--font-display" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const url = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://salmansohoz.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
