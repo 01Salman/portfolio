@@ -152,7 +152,7 @@ export const projects: Project[] = [
     summary: "Designed and implemented a centralized network monitoring and automated alerting system using Zabbix in a Linux environment.",
     features: ["Centralized monitoring dashboard", "Host and network device monitoring", "Real-time infrastructure monitoring", "Automated problem detection", "Email notifications", "Zabbix alert and notification integration"],
     stack: ["Zabbix", "Ubuntu Linux", "VMware", "Database Management", "Zabbix Agent", "Email Alerting", "Zabbix Notification System"],
-    outcome: "TODO: add verified outcome", images: [] },
+    outcome: "Implemented a centralized Zabbix monitoring dashboard with live client/network status visibility and priority-client health monitoring.", images: ["/images/Clients_map&top_clients.png"] },
   { slug: "enterprise-redundancy", title: "Enterprise Network Infrastructure & Redundancy Implementation", category: "Infrastructure", context: "Professional experience",
     summary: "Practical experience in enterprise network infrastructure, fiber connectivity, redundant uplinks, LAN infrastructure, network devices, and connectivity troubleshooting.",
     features: ["Fiber connectivity", "Redundant uplinks", "LAN infrastructure"], stack: ["MikroTik", "Cisco", "Fiber optic"], outcome: "TODO: add verified outcome", images: [] },
