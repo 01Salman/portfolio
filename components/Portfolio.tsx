@@ -293,7 +293,7 @@ export default function Portfolio() {
                 <p className="mt-3 text-sm text-muted">{p.summary}</p>
                 <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-muted">{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
                 <ul className="mt-4 flex flex-wrap gap-2">{p.stack.map((s) => <li key={s} className="rounded-full bg-blue/15 px-2.5 py-0.5 text-xs">{s}</li>)}</ul>
-                <div className="mt-4 flex aspect-video items-center justify-center rounded-lg border border-dashed border-line text-sm text-muted">{p.images[0] ? <img src={p.images[0]} alt={`${p.title} screenshot`} className="h-full w-full object-cover" /> : "Screenshots and architecture diagram"}</div>
+                <div className="mt-4 flex aspect-video items-center justify-center overflow-hidden rounded-lg border border-line bg-white text-sm text-muted">{p.images[0] ? <a href={p.images[0]} target="_blank" rel="noopener noreferrer" className="flex h-full w-full items-center justify-center" aria-label={`Open full-size screenshot for ${p.title}`}><img src={p.images[0]} alt={`${p.title} — real Zabbix clients map and top priority clients dashboard`} className="h-full w-full object-contain" loading="lazy" /></a> : "Screenshots and architecture diagram"}</div>
                 <p className="mt-4 text-sm"><span className="text-muted">Outcome: </span>{p.outcome}</p>
               </article>))}
           </div>
