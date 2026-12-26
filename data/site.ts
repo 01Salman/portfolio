@@ -168,7 +168,7 @@ export const achievements = [
   },
   {
     title: "Campus leadership and community engagement",
-    detail: "Emerging Study — Campus Ambassador (August 2021 – April 2023). Cyber Crime Awareness Foundation — Correspondent (July 2021 – June 2023)."
+    detail: "Emerging Study\nCampus Ambassador | August 2021 – April 2023\nRepresented the organization through campus-level engagement and outreach.\nPromoted educational opportunities and initiatives among fellow students.\nStrengthened communication between the organization and the student community.\n\nCyber Crime Awareness Foundation\nCorrespondent | July 2021 – June 2023\nSupported communication and awareness initiatives related to cybercrime prevention.\nShared information about cybersecurity awareness and responsible digital practices.\nPromoted online safety and awareness of emerging cyber threats."
   },
   {
     title: "Technical workshops and seminars",
