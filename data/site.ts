@@ -162,13 +162,34 @@ export const projects: Project[] = [
 ];
 
 export const achievements = [
-  { title: "Faridpur Engineering College CSE alumni activities", detail: "TODO: add details" },
-  { title: "Academic and professional achievements", detail: "TODO: add verified achievements" },
-  { title: "Technical workshops and seminars", detail: "TODO: add events" },
-  { title: "Microsoft and Fortinet-related technical workshops", detail: "Participation only; not certifications." },
-  { title: "Professional training and development", detail: "TODO: add details" },
-  { title: "Research and innovation activities", detail: "TODO: add details" },
-  { title: "Agentic AI and emerging technology learning", detail: "TODO: add details" },
+  {
+    title: "Faridpur Engineering College CSE alumni activities",
+    detail: "Research & Innovation Centre (RIC), FEC — Associate Secretary (May 2022 – September 2023). FECSA – Faridpur Engineering College Sports Association — Senior Executive (January 2020 – October 2022)."
+  },
+  {
+    title: "Campus leadership and community engagement",
+    detail: "Emerging Study — Campus Ambassador (August 2021 – April 2023). Cyber Crime Awareness Foundation — Correspondent (July 2021 – June 2023)."
+  },
+  {
+    title: "Technical workshops and seminars",
+    detail: "TODO: add events"
+  },
+  {
+    title: "Microsoft and Fortinet-related technical workshops",
+    detail: "Participation only; not certifications."
+  },
+  {
+    title: "Early professional and administrative experience",
+    detail: "JPZ Consulting – Bangladesh Ltd. — Administrative Supervisor (November 2018 – December 2018)."
+  },
+  {
+    title: "Volunteer and social engagement",
+    detail: "স্বপ্ন সারথি — সদস্য ও সারথি (Member & Sarathi), April 2018 – February 2023."
+  },
+  {
+    title: "Agentic AI and emerging technology learning",
+    detail: "TODO: add details"
+  },
 ];
 
 export const timeline = [
