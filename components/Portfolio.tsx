@@ -300,7 +300,7 @@ export default function Portfolio() {
         </Section>
 
         <Section id="achievements" title="Achievements & professional development" intro="Workshop participation is listed as participation, not as certification.">
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{achievements.map((a) => <li key={a.title} className="glass rounded-2xl p-5"><h3 className="font-medium">{a.title}</h3><p className="mt-2 text-sm text-muted">{a.detail}</p></li>)}</ul>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{achievements.map((a) => <li key={a.title} className="glass rounded-2xl p-5"><h3 className="font-medium">{a.title}</h3><p className="mt-2 whitespace-pre-line text-sm text-muted">{a.detail}</p></li>)}</ul>
         </Section>
 
         <Section id="journey" title="Career & academic timeline" intro="A dated overview of my academic journey, professional certifications, career progression, and technical projects.">
