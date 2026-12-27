@@ -172,7 +172,9 @@ export const achievements = [
   },
   {
     title: "Technical workshops and seminars",
-    detail: "**Juniper Firewall & Network Security Workshop**\n*One Sky Communications Limited | 2025*\n• Participated in a one-day workshop on Juniper Firewall and Network Security.\n• Gained practical insights into firewall configuration and network protection."
+    workshopTitle: "Juniper Firewall & Network Security Workshop",
+    workshopMeta: "One Sky Communications Limited | 2025",
+    detail: "• Participated in a one-day workshop on Juniper Firewall and Network Security.\\n• Gained practical insights into firewall configuration and network protection."
   },
   {
     title: "Microsoft and Fortinet-related technical workshops",
