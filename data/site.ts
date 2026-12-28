@@ -181,10 +181,6 @@ export const achievements = [
     detail: "Participation only; not certifications."
   },
   {
-    title: "Early professional and administrative experience",
-    detail: "JPZ Consulting – Bangladesh Ltd. — Administrative Supervisor (November 2018 – December 2018)."
-  },
-  {
     title: "Volunteer and social engagement",
     detail: "স্বপ্ন সারথি — সদস্য ও সারথি (Member & Sarathi), April 2018 – February 2023."
   },
