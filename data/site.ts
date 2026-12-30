@@ -164,7 +164,7 @@ export const projects: Project[] = [
 export const achievements = [
   {
     title: "Faridpur Engineering College CSE alumni activities",
-    detail: "Research & Innovation Centre (RIC), FEC — Associate Secretary | May 2022 – September 2023\\n• Contributed to research and innovation initiatives, encouraging knowledge sharing and creative thinking among students.\\n• Supported organizational activities and student engagement to promote a collaborative academic and innovation-focused environment.\\n\\nFECSA – Faridpur Engineering College Sports Association — Senior Executive | January 2020 – October 2022\\n• Supported sports activities and student participation, promoting teamwork, leadership, and a healthy campus culture.\\n• Assisted in coordinating sports-related initiatives and engaging students in extracurricular activities."
+    detail: "Research & Innovation Centre (RIC), FEC — Associate Secretary | May 2022 – September 2023\n• Contributed to research and innovation initiatives, encouraging knowledge sharing and creative thinking among students.\n• Supported organizational activities and student engagement to promote a collaborative academic and innovation-focused environment.\n\nFECSA – Faridpur Engineering College Sports Association — Senior Executive | January 2020 – October 2022\n• Supported sports activities and student participation, promoting teamwork, leadership, and a healthy campus culture.\n• Assisted in coordinating sports-related initiatives and engaging students in extracurricular activities."
   },
   {
     title: "Campus leadership and community engagement",
